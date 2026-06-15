@@ -1,0 +1,32 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div role="alert" class="alert alert-secondary mb-0 flex-grow-1 me-3" *ngIf="message">
+    {{ message }}
+  </div>
+
+  <button type="button" class="btn btn-info" (click)="addTrip()" *ngIf="!showAddForm && !showEditForm">
+    Add Trip
+  </button>
+</div>
+
+<app-add-trip
+  *ngIf="showAddForm"
+  (tripAdded)="onTripAdded()"
+  (cancelAdd)="onCancelAdd()">
+</app-add-trip>
+
+<app-edit-trip
+  *ngIf="showEditForm && selectedTrip"
+  [trip]="selectedTrip"
+  (tripUpdated)="onTripUpdated()"
+  (cancelEdit)="onCancelEdit()">
+</app-edit-trip>
+
+<div class="row" *ngIf="!showAddForm && !showEditForm">
+  <div *ngFor="let trip of trips" class="col-12 col-md-4 mb-4">
+    <app-trip-card
+      [trip]="trip"
+      (editRequested)="onEditRequested(trip)"
+      (deleteRequested)="onDeleteRequested(trip)">
+    </app-trip-card>
+  </div>
+</div>
