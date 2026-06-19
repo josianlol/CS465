@@ -6,6 +6,7 @@ import { TripCard } from '../trip-card/trip-card';
 import { TripData } from '../services/trip-data';
 import { AddTrip } from '../add-trip/add-trip';
 import { EditTrip } from '../edit-trip/edit-trip';
+import { AuthenticationService } from '../services/authentication';
 
 @Component({
   selector: 'app-trip-listing',
@@ -22,6 +23,7 @@ export class TripListing implements OnInit {
 
   constructor(
     private tripDataService: TripData,
+    private authenticationService: AuthenticationService,
     private changeDetectorRef: ChangeDetectorRef
   ) {}
 
@@ -29,7 +31,15 @@ export class TripListing implements OnInit {
     this.getTrips();
   }
 
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
+
   public addTrip(): void {
+    if (!this.isLoggedIn()) {
+      return;
+    }
+
     this.showAddForm = true;
     this.showEditForm = false;
   }
@@ -44,6 +54,10 @@ export class TripListing implements OnInit {
   }
 
   public onEditRequested(trip: Trip): void {
+    if (!this.isLoggedIn()) {
+      return;
+    }
+
     this.selectedTrip = trip;
     this.showEditForm = true;
     this.showAddForm = false;
@@ -61,6 +75,10 @@ export class TripListing implements OnInit {
   }
 
   public onDeleteRequested(trip: Trip): void {
+    if (!this.isLoggedIn()) {
+      return;
+    }
+
     if (!confirm(`Delete ${trip.name}?`)) {
       return;
     }

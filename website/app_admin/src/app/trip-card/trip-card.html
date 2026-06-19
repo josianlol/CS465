@@ -18,12 +18,14 @@
 
     <p class="card-text" [innerHTML]="trip.description"></p>
 
-    <button type="button" class="btn btn-info btn-sm me-2" (click)="onEdit()">
-      Edit Trip
-    </button>
+    <div *ngIf="isLoggedIn()">
+      <button type="button" class="btn btn-info btn-sm me-2" (click)="onEdit()">
+        Edit Trip
+      </button>
 
-    <button type="button" class="btn btn-danger btn-sm" (click)="onDelete()">
-      Delete
-    </button>
+      <button type="button" class="btn btn-danger btn-sm" (click)="onDelete()">
+        Delete
+      </button>
+    </div>
   </div>
 </div>

@@ -3,25 +3,29 @@
     {{ message }}
   </div>
 
-  <button type="button" class="btn btn-info" (click)="addTrip()" *ngIf="!showAddForm && !showEditForm">
+  <button
+    type="button"
+    class="btn btn-info"
+    (click)="addTrip()"
+    *ngIf="isLoggedIn() && !showAddForm && !showEditForm">
     Add Trip
   </button>
 </div>
 
 <app-add-trip
-  *ngIf="showAddForm"
+  *ngIf="isLoggedIn() && showAddForm"
   (tripAdded)="onTripAdded()"
   (cancelAdd)="onCancelAdd()">
 </app-add-trip>
 
 <app-edit-trip
-  *ngIf="showEditForm && selectedTrip"
+  *ngIf="isLoggedIn() && showEditForm && selectedTrip"
   [trip]="selectedTrip"
   (tripUpdated)="onTripUpdated()"
   (cancelEdit)="onCancelEdit()">
 </app-edit-trip>
 
-<div class="row" *ngIf="!showAddForm && !showEditForm">
+<div class="row" *ngIf="!isLoggedIn() || (!showAddForm && !showEditForm)">
   <div *ngFor="let trip of trips" class="col-12 col-md-4 mb-4">
     <app-trip-card
       [trip]="trip"
